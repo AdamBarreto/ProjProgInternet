@@ -9,19 +9,18 @@ const { cadastroUsuarioSchema, loginSchema, atualizarUsuarioSchema } = require('
 
 const { verifyJWT, verifyAuth, requireRole } = require('../middlewares/jwt');
 
-router.post('/cadastro', validar(cadastroUsuarioSchema), UsuarioApiController.criar);
-router.post('/login', validar(loginSchema), LoginController.login);
-router.post('/logout', verifyJWT, LoginController.logout);
 
-router.get('/usuario/:username', verifyJWT, requireRole(['admin']), UsuarioApiController.buscarById);
-router.put(
-    '/usuario/:username',
-    verifyJWT,
-    verifyAuth,
-    validar(atualizarUsuarioSchema),
-    UsuarioApiController.atualizar
-);
-router.delete('/usuario/:username', verifyJWT, verifyAuth, UsuarioApiController.deletar);
+router.get('/usuario/:username',
+verifyJWT, requireRole(['admin']),
+UsuarioApiController.buscarById);
+
+router.put('/usuario/:username',
+verifyJWT, verifyAuth, validar(atualizarUsuarioSchema),
+UsuarioApiController.atualizar);
+
+router.delete('/usuario/:username',
+verifyJWT, verifyAuth, 
+UsuarioApiController.deletar);
 
 //testes
 router.get('/verusuarios', UsuarioApiController.listar);
