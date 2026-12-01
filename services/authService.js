@@ -1,48 +1,35 @@
 const UsuarioService = require('./usuarioService')
-const { blacklist } = require('../middlewares/jwt');
+const bcrypt = require('bcrypt');
 
 const AuthService = {
     login : async (username, senha) => {
         const usuario = await UsuarioService.buscarById(username)
-        if (!usuario || !usuario.senha) {
+        if (!usuario || !usuario.senhaHash) {
             const error = new Error('Usuário ou senha inválidos');
             error.status = 401;
             throw error;
         }
 
-        if (senha !== usuario.senha) {
+        const isMatch = await bcrypt.compare(senha, usuario.senhaHash);
+        if (!isMatch) {
             const error = new Error('Usuário ou senha inválidos');
             error.status = 401;
             throw error;
         }
 
-        return require('../middlewares/jwt').gerarToken(usuario);
+        //usuário da sessão
+        const user = { username: usuario.username, role: usuario.role };
+        return user;
     },
 
-    logout : (token) => {
-        if (!token || typeof token !== 'string') {
-            throw new Error('Token inválido')
-        }
-        blacklist.add(token);
-    },
-
-    validateToken : (token) => {
-        if (!token || typeof token !== 'string') {
-            throw new Error('Token inválido')
-        }
-
-        if (blacklist.has(token)) {
-            throw new Error('Token revogado')
-        }
-
-        try {
-            const payload = require('jsonwebtoken').verify(
-                token,
-                require('../middlewares/jwt').JWT_SECRET
-            );
-            return payload
-        } catch (err) {
-            throw new Error('Token inválido ou expirado')
+    logout : (req, res) => {
+        if (req.session.user) {
+            req.session.destroy(err => {
+                if (err) return res.json('Erro no logout');
+                res.clearCookie('connect.sid');
+            });
+        } else {
+            res.json('Não existe usuário logado na sessão');
         }
     }
 }

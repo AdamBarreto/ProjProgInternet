@@ -11,9 +11,9 @@ const UsuarioApiController = {
     criar : async (req, res, next) => {
         try {
             const dados = req.body;
-            const usuarioNovo = await UsuarioService.criar(dados);
-            const token = usuarioNovo.token
-            const usuario = semSenha(usuarioNovo.usuario)
+            dados.senha = await UsuarioService.hashSenha(dados.senha);
+            const {username, senha} = await UsuarioService.criar(dados);
+            req.session.user = {username, senha}
             res.status(201).redirect("/index");
         } catch (error) {
             next(error);

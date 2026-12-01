@@ -1,5 +1,6 @@
 const UsuarioRepositorio = require('../models/usuarios/usuarioRepositorio');
 const { gerarToken } = require('../middlewares/jwt');
+const bcrypt = require('bcrypt');
 
 const UsuarioService = {
 
@@ -10,9 +11,14 @@ const UsuarioService = {
             usuario.email,
             usuario.senha,
             usuario.role
-        );
-        const token = gerarToken(usuarioNovo);
-        return { token, usuario: usuarioNovo };
+        );   
+        return {username: usuario.username, senha: usuario.senha}
+    },
+
+    hashSenha : async (senha) => {
+        const saltRounds = 10;
+        const senhaHash = bcrypt.hash(senha, saltRounds);
+        return senhaHash;
     },
 
     buscarById : async (username) => {
