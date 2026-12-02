@@ -1,6 +1,7 @@
 
 const UsuarioService = require('../services/usuarioService');
 
+
 const semSenha = (usuario) => {
     if (!usuario) return usuario;
     const { senha, ...dadosPublicos } = usuario;
@@ -12,8 +13,8 @@ const UsuarioApiController = {
         try {
             const dados = req.body;
             dados.senha = await UsuarioService.hashSenha(dados.senha);
-            const {username, senha} = await UsuarioService.criar(dados);
-            req.session.user = {username, senha}
+            const {username, role} = await UsuarioService.criar(dados);
+            req.session.user = {username, role};
             res.status(201).redirect("/index");
         } catch (error) {
             next(error);

@@ -1,15 +1,9 @@
 const express = require('express');
+const session = require('express-session');
 const router = express.Router();
 
 router.use(express.json());
 router.use(express.urlencoded({ extended: true}));
-
-router.use(session({
-  secret: 'senha_exemplo',          
-  resave: false,                      // It don't saves unchanged sessions
-  saveUninitialized: false,           // It don't stores empty sessions
-  cookie: { maxAge: 60000 }           
-}));
 
 const verifyAuth = (req, res, next) => {
   if(!req.session.user) {
@@ -18,10 +12,11 @@ const verifyAuth = (req, res, next) => {
   next();
 };
 
-const { UsuarioApiController } = require('../controllers/usuarioController');
-const { LoginController } = require('../controllers/loginController');
-const { cadastroUsuarioSchema, loginSchema} = require('../middlewares/schemas/usuarioSchema');
+const LoginController = require('../controllers/loginController');
+const { validar } = require('../middlewares/validacao');
+const { loginSchema } = require('../middlewares/schemas/usuarioSchema');
 
-router.post('/cadastro', validar(cadastroUsuarioSchema), UsuarioApiController.criar);
 router.post('/login', validar(loginSchema), LoginController.login);
-router.post('/logout', verifyJWT, LoginController.logout);
+router.post('/logout', verifyAuth, LoginController.logout);
+
+module.exports = router;

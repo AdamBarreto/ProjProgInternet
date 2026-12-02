@@ -28,16 +28,16 @@
                 <h2 class="cartao-titulo">Entrar na conta</h2>
                 <p class="cartao-subtitulo">Bem-vindo de volta! Acesse sua conta para continuar jogando.</p>
 
-                <form id="formLogin">
+                <form id="formLogin" action="/login" method="POST">
                     <div class="campo">
-                        <label for="usuario">Usuário</label>
-                        <input type="text" id="usuario" placeholder="Ex: joao456_">
+                        <label for="username">Usuário</label>
+                        <input name="username" type="text" id="username" placeholder="Ex: joao456_">
                         <span id="usuarioErro" class="erro-mensagem"
                         style="color:red;font-size:14px;"></span>
                     </div>
                     <div class="campo">
                         <label for="senha">Senha</label>
-                        <input type="password" id="senha" placeholder="Digite sua senha">
+                        <input name="senha"type="password" id="senha" placeholder="Digite sua senha">
                         <span id="senhaErro" class="erro-mensagem"
                         style="color:red;font-size:14px;"></span>
                     </div>

@@ -1,18 +1,17 @@
 const UsuarioRepositorio = require('../models/usuarios/usuarioRepositorio');
-const { gerarToken } = require('../middlewares/jwt');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 
 const UsuarioService = {
 
     criar : async (usuario) => {
-        const usuarioNovo = await UsuarioRepositorio.criar(
+        await UsuarioRepositorio.criar(
             usuario.nome,
             usuario.username,
             usuario.email,
             usuario.senha,
             usuario.role
         );   
-        return {username: usuario.username, senha: usuario.senha}
+        return {username: usuario.username, role: usuario.role}
     },
 
     hashSenha : async (senha) => {

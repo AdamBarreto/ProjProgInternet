@@ -1,16 +1,16 @@
 const UsuarioService = require('./usuarioService')
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 
 const AuthService = {
     login : async (username, senha) => {
         const usuario = await UsuarioService.buscarById(username)
-        if (!usuario || !usuario.senhaHash) {
-            const error = new Error('Usuário ou senha inválidos');
+        if (!usuario) {
+            const error = new Error('Usuário não existe');
             error.status = 401;
             throw error;
         }
 
-        const isMatch = await bcrypt.compare(senha, usuario.senhaHash);
+        const isMatch = await bcrypt.compare(senha, usuario.senha);
         if (!isMatch) {
             const error = new Error('Usuário ou senha inválidos');
             error.status = 401;
@@ -18,8 +18,7 @@ const AuthService = {
         }
 
         //usuário da sessão
-        const user = { username: usuario.username, role: usuario.role };
-        return user;
+        return { username: usuario.nome_usuario, role: usuario.role };
     },
 
     logout : (req, res) => {

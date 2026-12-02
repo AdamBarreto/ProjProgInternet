@@ -1,7 +1,15 @@
 const express = require('express');
+const session = require('express-session');
 const app = express();
 const path = require('path');
-
+app.use(
+    session({
+        secret: "troque-esta-chave",
+        resave: false,
+        saveUninitialized: false,
+        cookie: { maxAge: 1000 * 1000 }
+    })
+);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -11,6 +19,9 @@ app.use("/public", express.static("public"));
 
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
+
+const authRoutes = require('./routes/authRoutes.js');
+app.use(authRoutes);
 
 const questaoRoutes = require('./routes/questaoRoutes.js');
 app.use('/usuario/:id/questoes', questaoRoutes);
@@ -34,7 +45,7 @@ app.use((err, req, res, next) => {
         console.error(err);
     }
 
-    res.status(status).json({ erro: status >= 500 ? 'Erro interno do servidor.' : err.message });
+    res.status(status).json({ erro: err.message });
 });
 
 app.get('/cadastro', (req, res) => {
@@ -43,7 +54,9 @@ app.get('/cadastro', (req, res) => {
 app.get('/index', (req, res) => {
     res.render('index');
 })
-
+app.get('/login', (req, res) => {
+    res.render('login');
+});
 app.listen(3000, () => {
     console.log('Servidor iniciado na porta 3000')
 });

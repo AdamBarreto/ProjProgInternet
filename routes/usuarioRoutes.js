@@ -1,32 +1,35 @@
 const express = require('express');
 const router = express.Router();
-
+const { verifyAuth } = require('../middlewares/sessao');
 const { UsuarioApiController } = require('../controllers/usuarioController');
-const LoginController = require('../controllers/loginController');
+const bcrypt = require('bcryptjs');
 
 const { validar } = require('../middlewares/validacao');
-const { cadastroUsuarioSchema, loginSchema, atualizarUsuarioSchema } = require('../middlewares/schemas/usuarioSchema');
+const { cadastroUsuarioSchema, atualizarUsuarioSchema } = require('../middlewares/schemas/usuarioSchema');
 
-const { verifyJWT, verifyAuth, requireRole } = require('../middlewares/jwt');
 
+router.post('/usuario/cadastro', validar(cadastroUsuarioSchema), UsuarioApiController.criar);
 
 router.get('/usuario/:username',
-verifyJWT, requireRole(['admin']),
+verifyAuth,
 UsuarioApiController.buscarById);
 
 router.put('/usuario/:username',
-verifyJWT, verifyAuth, validar(atualizarUsuarioSchema),
+verifyAuth, validar(atualizarUsuarioSchema),
 UsuarioApiController.atualizar);
 
 router.delete('/usuario/:username',
-verifyJWT, verifyAuth, 
+verifyAuth, 
 UsuarioApiController.deletar);
 
 //testes
+router.get('/hello', verifyAuth, (req, res) => {
+    res.json("Hello, world! ", req.session.user);
+});
 router.get('/verusuarios', UsuarioApiController.listar);
-router.get('/usuario', verifyJWT, requireRole(['admin']), UsuarioApiController.listar);
-router.get('/aluno', verifyJWT, requireRole(['admin']), UsuarioApiController.listarAlunos);
-router.get('/docente', verifyJWT, requireRole(['admin']), UsuarioApiController.listarDocentes);
-router.get('/admin', verifyJWT, requireRole(['admin']), UsuarioApiController.listarAdmins);
+//router.get('/usuario', verifyAuth, requireRole(['admin']), UsuarioApiController.listar);
+//router.get('/aluno', verifyAuth, requireRole(['admin']), UsuarioApiController.listarAlunos);
+//router.get('/docente', verifyAuth, requireRole(['admin']), UsuarioApiController.listarDocentes);
+//router.get('/admin', verifyAuth, requireRole(['admin']), UsuarioApiController.listarAdmins);
 
 module.exports = router;
