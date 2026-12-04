@@ -3,7 +3,6 @@ const AuthService = require('../services/authService')
 const LoginController = {
     login : async (req, res) => {
         const dados = req.body;
-        console.log(dados);
         const { username, role } = await AuthService.login(dados.username, dados.senha)
         
         req.session.user = { username, role };

@@ -35,6 +35,9 @@ app.use('/usuario/:id/quizzes', quizRouter);
 const usuariosRoutes = require('./routes/usuarioRoutes');
 app.use(usuariosRoutes);
 
+const pagesSiteRoutes = require('./routes/pagesSiteRoutes.js');
+app.use(pagesSiteRoutes);
+
 app.use((err, req, res, next) => {
     if (res.headersSent) {
         return next(err);
@@ -48,15 +51,6 @@ app.use((err, req, res, next) => {
     res.status(status).json({ erro: err.message });
 });
 
-app.get('/cadastro', (req, res) => {
-    res.render('cadastro');
-});
-app.get('/index', (req, res) => {
-    res.render('index');
-})
-app.get('/login', (req, res) => {
-    res.render('login');
-});
 app.listen(3000, () => {
     console.log('Servidor iniciado na porta 3000')
 });

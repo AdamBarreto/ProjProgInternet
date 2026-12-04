@@ -9,10 +9,10 @@ DROP TABLE IF EXISTS usuario;
 
 
 CREATE TABLE usuario (
-    nome_completo VARCHAR(150) NOT NULL,
-    nome_usuario  VARCHAR(150) NOT NULL PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL,
+    username VARCHAR(150) NOT NULL PRIMARY KEY,
     email         VARCHAR(150) NOT NULL UNIQUE,
-    senha         VARCHAR(255) NOT NULL,
+    senhaHash         VARCHAR(255) NOT NULL,
     role          VARCHAR(20)  NOT NULL CHECK (role IN ('aluno', 'docente', 'admin'))
 );
 
@@ -23,7 +23,7 @@ CREATE TABLE quiz (
     id_docente          VARCHAR(150) NOT NULL,
     disciplina          VARCHAR(100) NOT NULL,
     quantidade_questoes INT NOT NULL,
-    CONSTRAINT quiz_id_docente_foreign FOREIGN KEY (id_docente) REFERENCES usuario (nome_usuario)
+    CONSTRAINT quiz_id_docente_foreign FOREIGN KEY (id_docente) REFERENCES usuario (username)
 );
 
 CREATE INDEX quiz_docente_index ON quiz (id_docente);
@@ -35,7 +35,7 @@ CREATE TABLE questao (
     enunciado  TEXT NOT NULL,
     etiqueta   VARCHAR(100) NULL,
     tipo       VARCHAR(20) NOT NULL CHECK (tipo IN ('multipla_escolha', 'verdadeiro_falso')),
-    CONSTRAINT questao_id_docente_foreign FOREIGN KEY (id_docente) REFERENCES usuario (nome_usuario)
+    CONSTRAINT questao_id_docente_foreign FOREIGN KEY (id_docente) REFERENCES usuario (username)
 );
 CREATE INDEX questao_docente_index ON questao (id_docente);
 CREATE INDEX questao_etiqueta_index ON questao (etiqueta);
@@ -67,7 +67,7 @@ CREATE TABLE resultado (
     acertos         INT NOT NULL,
     tempo_conclusao FLOAT,
     PRIMARY KEY (id_quiz, id_aluno),
-    CONSTRAINT resultado_id_aluno_foreign FOREIGN KEY (id_aluno) REFERENCES usuario (nome_usuario),
+    CONSTRAINT resultado_id_aluno_foreign FOREIGN KEY (id_aluno) REFERENCES usuario (username),
     CONSTRAINT resultado_id_quiz_foreign FOREIGN KEY (id_quiz) REFERENCES quiz (id_quiz)
 );
 CREATE INDEX resultado_aluno_index ON resultado(id_aluno);

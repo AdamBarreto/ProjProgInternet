@@ -10,7 +10,7 @@ const AuthService = {
             throw error;
         }
 
-        const isMatch = await bcrypt.compare(senha, usuario.senha);
+        const isMatch = await bcrypt.compare(senha, usuario.senhahash);
         if (!isMatch) {
             const error = new Error('Usuário ou senha inválidos');
             error.status = 401;
@@ -18,7 +18,7 @@ const AuthService = {
         }
 
         //usuário da sessão
-        return { username: usuario.nome_usuario, role: usuario.role };
+        return { username: usuario.username, role: usuario.role };
     },
 
     logout : (req, res) => {

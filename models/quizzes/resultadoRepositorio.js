@@ -17,9 +17,9 @@ const ResultadoRepositorio = {
     //para o professor (tenho que ajeitar)
     listarByQuiz: async (id_quiz) => {
         const resultado = await pool.query(
-            `SELECT r.id_aluno, a.nome_completo, r.acertos, r.tempo_conclusao
+            `SELECT r.id_aluno, a.nome, r.acertos, r.tempo_conclusao
              FROM resultado r
-             INNER JOIN aluno a ON a.nome_usuario = r.id_aluno
+             INNER JOIN aluno a ON a.username = r.id_aluno
              WHERE r.id_quiz = $1
              ORDER BY r.acertos DESC`,
             [id_quiz]

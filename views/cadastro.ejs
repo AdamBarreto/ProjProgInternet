@@ -1,27 +1,4 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Sábio Quiz – Cadastro</title>
-    <link rel="stylesheet" href="../public/style.css">
-    
-
-</head>
-<body>
-
-    <header id="cabecalho">
-        <h1>Sábio Quiz</h1>
-    </header>
-
-    <nav id="menu-horizontal">
-        <ul>
-            <li><a href="index.html">Menu</a></li>
-            <li><a href="login.html">Login</a></li>
-            <li><a href="cadastro.html">Cadastro</a></li>
-            <li><a href="desempenho.html">Desempenho</a></li>
-            <li><a href="gerenciamento.html">Questões</a></li>
-        </ul>
-    </nav>
+    <%- include('partials/header') %>
 
     <div id="fundoimg">
         <main id="conteudo-principal">
@@ -98,10 +75,6 @@
         </main>
     </div>
 
-    <footer id="rodape">
-        <p><strong>&copy; 2026 – Sábio Quiz</strong></p>
-    </footer>
+    <script src="../public/script.js"></script>
 
-    <script src="/script.js"></script>
-</body>
-</html>
+    <%- include('partials/footer') %>
