@@ -5,4 +5,4 @@ const verifyAuth = (req, res, next) => {
   next();
 };
 
-module.exports = { verifyAuth}
+module.exports = {verifyAuth}

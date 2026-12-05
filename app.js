@@ -7,7 +7,7 @@ app.use(
         secret: "troque-esta-chave",
         resave: false,
         saveUninitialized: false,
-        cookie: { maxAge: 1000 * 1000 }
+        cookie: { maxAge: 1000 * 60 * 10 }, // 10 minutos
     })
 );
 

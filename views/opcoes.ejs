@@ -9,9 +9,10 @@
                     <h2 class="cartao-titulo">Painel de Acesso</h2>
                     <p class="cartao-subtitulo">
                         Seu perfil atual detectado:
-                        <span id="lbl-perfil" class="badge-perfil"
-                            >Carregando...</span
-                        >
+                        <span id="lbl-perfil" class="badge-perfil">
+                            <% const texto = String(role); const resultado = texto.charAt(0).toUpperCase() + texto.slice(1) %>
+                            <%= resultado %>
+                        </span>
                     </p>
                 </div>
 

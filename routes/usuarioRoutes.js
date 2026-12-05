@@ -24,7 +24,7 @@ UsuarioApiController.deletar);
 
 //testes
 router.get('/hello', verifyAuth, (req, res) => {
-    res.json("Hello, world! ", req.session.user);
+    res.json("Hello world, "+ req.session.user.username + "!");
 });
 router.get('/verusuarios', UsuarioApiController.listar);
 //router.get('/usuario', verifyAuth, requireRole(['admin']), UsuarioApiController.listar);

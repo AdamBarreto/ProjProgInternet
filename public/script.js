@@ -37,10 +37,10 @@ function validarNome() {
 
 function validarPerfil() {
     const campo = document.getElementById('role');
-    const nome = campo.value;
+    const role = campo.value;
     const erro = document.getElementById('perfilErro');
 
-    if (nome.trim() === '') {
+    if (role.trim() === '') {
         erro.innerText = 'Selecione uma opção de perfil.';
         campo.classList.add('invalido');
         return false;
@@ -53,14 +53,14 @@ function validarPerfil() {
 
 function validarUsuario() {
     const campo = document.getElementById('username');
-    const usuario = campo.value;
+    const username = campo.value;
     const erro = document.getElementById('usuarioErro');
 
-    if (usuario.trim() === '') {
+    if (username.trim() === '') {
         erro.innerText = 'O nome de usuário é obrigatório.';
         campo.classList.add('invalido');
         return false;
-    } else if (!/^[a-zA-Z0-9_]+$/.test(usuario)) {
+    } else if (!/^[a-zA-Z0-9_]+$/.test(username)) {
         erro.innerText = 'Use apenas letras, números e _ (sem espaços ou símbolos).';
         return false;
     }
@@ -159,7 +159,7 @@ if (document.getElementById('formLogin')) {
     const formLogin = document.getElementById('formLogin');
 
     // Cria ouvintes de 'blur' específicos para a página de login
-    document.getElementById('usuario').addEventListener('blur', validarUsuarioLogin);
+    document.getElementById('username').addEventListener('blur', validarUsuarioLogin);
     document.getElementById('senha').addEventListener('blur', validarSenhaLogin);
 
     formLogin.addEventListener('submit', function (event) {
@@ -170,8 +170,7 @@ if (document.getElementById('formLogin')) {
         let senhaValida = validarSenhaLogin();
 
         if (usuarioValido && senhaValida) {
-            alert("Login feito com sucesso.");
-            // formLogin.submit(); // Descomente quando tiver um servidor real
+            formLogin.submit();
         } else {
             alert("Por favor, preencha os dados de login corretamente.");
         }
@@ -179,7 +178,7 @@ if (document.getElementById('formLogin')) {
 }
 
 function validarUsuarioLogin() {
-    const campo = document.getElementById('usuario');
+    const campo = document.getElementById('username');
     const erro = document.getElementById('usuarioErro');
 
     if (campo.value.trim() === '') {
@@ -328,13 +327,7 @@ if (document.getElementById('formQuestao')) {
 // ============================================================================
 
 if (document.getElementById('red-to-opcoes')) {
-    const botao = document.getElementById("red-to-opcoes");
-
-    function redirecionar() {
-        window.location.href = "opcoes.html";
-    }
-
-    botao.addEventListener("click", redirecionar);
+    console.log("Botão de redirecionamento encontrado.");
 }
 
 if (document.getElementById('red-to-quiz')) {
