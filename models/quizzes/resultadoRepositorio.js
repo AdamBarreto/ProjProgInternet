@@ -17,9 +17,9 @@ const ResultadoRepositorio = {
     //para o professor (tenho que ajeitar)
     listarByQuiz: async (id_quiz) => {
         const resultado = await pool.query(
-            `SELECT r.id_aluno, a.nome, r.acertos, r.tempo_conclusao
+            `SELECT r.id_aluno, u.nome, r.acertos, r.tempo_conclusao
              FROM resultado r
-             INNER JOIN aluno a ON a.username = r.id_aluno
+             INNER JOIN usuario u ON u.username = r.id_aluno
              WHERE r.id_quiz = $1
              ORDER BY r.acertos DESC`,
             [id_quiz]
@@ -31,8 +31,28 @@ const ResultadoRepositorio = {
     //resultados do aluno em quizes
     listarByAluno: async (id_aluno) => {
         const resultado = await pool.query(
-            'SELECT * FROM resultado WHERE id_aluno = $1',
+            `SELECT r.id_quiz, q.disciplina, q.quantidade_questoes,
+                    r.acertos, r.tempo_conclusao
+             FROM resultado r
+             INNER JOIN quiz q ON q.id_quiz = r.id_quiz
+             WHERE r.id_aluno = $1
+             ORDER BY r.id_quiz DESC`,
             [id_aluno]
+        );
+
+        return resultado.rows;
+    },
+
+    listarByDocente: async (id_docente) => {
+        const resultado = await pool.query(
+            `SELECT q.id_quiz, q.disciplina, q.quantidade_questoes,
+                    r.id_aluno, u.nome, r.acertos, r.tempo_conclusao
+             FROM quiz q
+             LEFT JOIN resultado r ON r.id_quiz = q.id_quiz
+             LEFT JOIN usuario u ON u.username = r.id_aluno
+             WHERE q.id_docente = $1
+             ORDER BY q.id_quiz DESC, r.acertos DESC NULLS LAST`,
+            [id_docente]
         );
 
         return resultado.rows;

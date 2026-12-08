@@ -1,39 +1,29 @@
     <%- include('partials/header') %>
 
     <main id="conteudo-principal">
-        <h2>Desempenho dos Jogadores</h2>
+        <h2>Meu desempenho nos quizzes</h2>
         <table>
             <thead>
                 <tr>
-                    <th>Nome</th>
-                    <th>Usuário</th>
+                    <th>Quiz</th>
+                    <th>Questões</th>
                     <th>Acertos</th>
-                    <th>Erros</th>
-                    <th>Tempo</th>
+                    <th>Tempo de conclusão</th>
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>Adam da Silva</td>
-                    <td>adam_sbmt</td>
-                    <td>6</td>
-                    <td>3</td>
-                     <td>2,01 minutos</td>
-                </tr>
-                <tr>
-                    <td>João Batista</td>
-                    <td>jo_btt</td>
-                    <td>9</td>
-                     <td>2</td>
-                    <td>3,78 minutos</td>
-                </tr>
-                <tr>
-                    <td>Paulo César</td>
-                    <td>paulo_csar</td>
-                    <td>8</td>
-                     <td>7</td>
-                    <td>5,7 minutos</td>
-                </tr>
+                <% if (resultados.length === 0) { %>
+                    <tr><td colspan="4">Você ainda não concluiu nenhum quiz.</td></tr>
+                <% } else { %>
+                    <% resultados.forEach(resultado => { %>
+                        <tr>
+                            <td><%= resultado.disciplina %></td>
+                            <td><%= resultado.quantidade_questoes %></td>
+                            <td><%= resultado.acertos %></td>
+                            <td><%= resultado.tempo_conclusao ?? '—' %></td>
+                        </tr>
+                    <% }); %>
+                <% } %>
             </tbody>
         </table>
     </main>

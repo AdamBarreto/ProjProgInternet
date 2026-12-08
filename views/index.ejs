@@ -28,6 +28,16 @@
                         </thead>
                     </table>
                 </article>
+                <% if (!user) { %>
+                    <article class="cartao acesso-inicial">
+                        <h2>Entre ou comece agora</h2>
+                        <p>Faça login para continuar ou crie sua conta para começar a jogar.</p>
+                        <div class="acoes-acesso">
+                            <a class="btn-primario" href="/login">Login</a>
+                            <a class="btn-primario" href="/cadastro">Começar</a>
+                        </div>
+                    </article>
+                <% } %>
                 <article class="cartao">
                     <h2>Sobre o jogo</h2>
                     <!--estilizar aqui-->

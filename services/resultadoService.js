@@ -15,6 +15,10 @@ const ResultadoService = {
         return resultadoRepositorio.listarByAluno(aluno);
     },
 
+    listarByDocente: async (docente) => {
+        return resultadoRepositorio.listarByDocente(docente);
+    },
+
     buscarById: async (id_quiz, id_aluno) => {
         return resultadoRepositorio.buscarById(id_quiz, id_aluno);
     },

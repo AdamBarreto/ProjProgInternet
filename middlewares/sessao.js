@@ -5,4 +5,11 @@ const verifyAuth = (req, res, next) => {
   next();
 };
 
-module.exports = {verifyAuth}
+const requireRole = (role) => (req, res, next) => {
+  if(req.session.user.role !== role) {
+    return res.status(403).send("Acesso negado para este perfil.");
+  }
+  next();
+};
+
+module.exports = {verifyAuth, requireRole}

@@ -87,9 +87,25 @@ body {
     flex-wrap: wrap;
 }
 
-#menu-horizontal .link-perfil {
+#menu-horizontal .acoes-autenticacao-nav {
     grid-column: 3;
     justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#menu-horizontal .form-sair-nav {
+    margin: 0;
+    font-weight: bold;
+}
+
+#menu-horizontal .link-sair-nav {
+    background: transparent;
+    color: #ecf0f1;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font: inherit;
 }
 
 #menu-horizontal a {
@@ -101,8 +117,9 @@ body {
     transition: background 0.3s;
 }
 
-#menu-horizontal a:hover {
+#menu-horizontal .link-cadastro-nav:hover, .link-login-nav:hover, .link-sair-nav:hover {
     background: var(--cor-destaque);
+    text-decoration: underline;
 }
 
 /* ==========================================================================
@@ -220,6 +237,19 @@ button,
 a.btn-primario {
     display: block;
     text-decoration: none;
+}
+
+.acoes-acesso {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.acoes-acesso .btn-primario {
+    display: inline-block;
+    width: auto;
 }
 
 button:hover,

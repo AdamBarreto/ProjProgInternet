@@ -21,15 +21,16 @@ const AuthService = {
         return { username: usuario.username, role: usuario.role };
     },
 
-    logout : (req, res) => {
-        if (req.session.user) {
-            req.session.destroy(err => {
-                if (err) return res.json('Erro no logout');
-                res.clearCookie('connect.sid');
+    logout : (req) => {
+        return new Promise((resolve, reject) => {
+            req.session.destroy(error => {
+                if (error) {
+                    return reject(error);
+                }
+
+                resolve();
             });
-        } else {
-            res.json('Não existe usuário logado na sessão');
-        }
+        });
     }
 }
 

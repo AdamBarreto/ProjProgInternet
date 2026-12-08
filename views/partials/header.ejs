@@ -12,16 +12,37 @@
     </header>
 
     <nav id="menu-horizontal">
+        <% if (user) { %>
         <ul>
-            <li><a href="/index">Menu</a></li>
-            <li><a href="/login">Login</a></li>
-            <li><a href="/cadastro">Cadastro</a></li>
-            <li><a href="/desempenho">Desempenho</a></li>
-            <li><a href="/gerenciamento">Questões</a></li>
+            <li><a href="/index">Início</a></li>
+            <li><a href="/opcoes">Menu</a></li>
+            <% if (user.role === 'aluno') { %>
+                <li><a href="/desempenho">Desempenho</a></li>
+            <% } %>
+            <% if (user.role === 'docente') { %>
+                <li><a href="/scores">Scores</a></li>
+                <li><a href="/gerenciamento">Questões</a></li>
+            <% } %>
         </ul>
+        <% } %>
 
-        <a class="link-perfil" href="/hello">
-            <span aria-hidden="true">&#128100;</span>
-            <span>Usuário</span>
-        </a>
+        <div class="acoes-autenticacao-nav">
+            <% if (!user) { %>
+            <a class="link-login-nav" href="/login">
+                <span>Entrar</span>
+            </a>
+            <% } else { %>
+            <a>
+                <span aria-hidden="true">&#128100;</span>
+                <span><%= user.username %></span>
+            </a>
+            <form class="form-sair-nav" action="/logout" method="POST">
+                <button class="link-sair-nav" type="submit">Sair</button>
+            </form>
+            <% } %>
+
+            <% if (!user) { %>
+                <a class="link-cadastro-nav" href="/cadastro">Cadastrar-se</a>
+            <% } %>
+        </div>
     </nav>
