@@ -37,6 +37,18 @@ const QuizRepositorio = {
         return resultado.rows;
     },
 
+    atualizar: async (id_quiz, disciplina, quantidade_questoes) => {
+        const resultado = await pool.query(
+            `UPDATE quiz
+             SET disciplina = $1, quantidade_questoes = $2
+             WHERE id_quiz = $3
+             RETURNING *`,
+            [disciplina, quantidade_questoes, id_quiz]
+        );
+
+        return resultado.rows[0] || null;
+    },
+
     //provavelmente não vai ser usado
     deletar: async (id_quiz) => {
         const resultado = await pool.query(

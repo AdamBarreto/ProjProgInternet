@@ -4,17 +4,18 @@ const router = express.Router({ mergeParams: true });
 const { QuizApiController } = require('../controllers/quizController');
 const { validar } = require('../middlewares/validacao');
 const { criarQuizSchema, adicionarQuestaoQuizSchema } = require('../middlewares/schemas/quizSchema');
+const { verifyAuth, requireRole } = require('../middlewares/sessao');
 
-//router.use(verifyJWT, requireRole(['docente']), (req, res, next) => {
-//    if (req.params.id !== req.user.username) {
-//        return res.status(403).json({ erro: 'Você só pode acessar seus próprios quizzes' });
-//    }
-//    next();
-//});
+router.use(verifyAuth, requireRole('docente'), (req, res, next) => {
+    req.user = req.session.user;
+    next();
+});
 
-router.post('/', validar(criarQuizSchema), QuizApiController.criar);
+router.post('/', QuizApiController.salvarCompleto);
+router.post('/:idQuiz', QuizApiController.salvarCompleto);
 router.get('/', QuizApiController.listarByDocente);
 router.get('/:idQuiz', QuizApiController.buscarById);
+router.post('/:idQuiz/deletar', QuizApiController.deletar);
 router.delete('/:idQuiz', QuizApiController.deletar);
 router.get('/:idQuiz/questoes', QuizApiController.listarQuestoes);
 router.post('/:idQuiz/questoes', validar(adicionarQuestaoQuizSchema), QuizApiController.adicionarQuestao);

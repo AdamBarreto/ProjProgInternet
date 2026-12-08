@@ -1,0 +1,47 @@
+    <%- include('partials/header') %>
+
+    <main id="conteudo-principal">
+        <article class="cartao">
+            <h2 class="cartao-titulo">Meus quizzes</h2>
+            <p class="cartao-subtitulo">Consulte os quizzes que você criou.</p>
+            <div class="container-botoes-form">
+                <a class="btn-primario" href="/pre-quiz">Criar novo quiz</a>
+            </div>
+
+            <div class="tabela-responsiva">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Disciplina</th>
+                            <th>Quantidade de questões</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (quizzes.length === 0) { %>
+                            <tr>
+                                <td colspan="4">Você ainda não criou quizzes.</td>
+                            </tr>
+                        <% } else { %>
+                            <% quizzes.forEach(quiz => { %>
+                                <tr>
+                                    <td><%= quiz.id_quiz %></td>
+                                    <td><%= quiz.disciplina %></td>
+                                    <td><%= quiz.quantidade_questoes %></td>
+                                    <td class="acoes-celula">
+                                        <a class="btn-acao btn-editar" href="/pre-quiz/<%= quiz.id_quiz %>">Visualizar</a>
+                                        <form action="/quizzes/<%= quiz.id_quiz %>/deletar" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir este quiz?');">
+                                            <button type="submit" class="btn-acao botao-excluir">Excluir</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    </main>
+
+    <%- include('partials/footer') %>

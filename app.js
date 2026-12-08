@@ -7,7 +7,7 @@ app.use(
         secret: "troque-esta-chave",
         resave: false,
         saveUninitialized: false,
-        cookie: { maxAge: 1000 * 60 * 10 }, // 10 minutos
+        cookie: { maxAge: 1000 * 60 * 100 }, // 10 minutos
     })
 );
 
@@ -35,7 +35,7 @@ const resultadoRoutes = require('./routes/resultadoRoutes.js');
 app.use('/usuario/:id', resultadoRoutes);
 
 const quizRouter = require('./routes/quizRoutes.js');
-app.use('/usuario/:id/quizzes', quizRouter);
+app.use('/quizzes', quizRouter);
 
 const usuariosRoutes = require('./routes/usuarioRoutes');
 app.use(usuariosRoutes);

@@ -1,0 +1,99 @@
+<%- include('partials/header') %>
+
+<main id="conteudo-principal">
+    <article class="cartao">
+        <h2 class="cartao-titulo"><%= quiz ? 'Editar quiz' : 'Criar quiz' %></h2>
+        <p class="cartao-subtitulo">Defina o assunto, a quantidade de questões e o gabarito de cada alternativa.</p>
+
+        <form
+            id="formPreQuiz"
+            action="<%= quiz ? '/quizzes/' + quiz.id_quiz : '/quizzes' %>"
+            method="POST"
+        >
+            <div class="form-cabecalho-quiz">
+                <div class="campo">
+                    <label for="disciplina">Tema / disciplina</label>
+                    <input
+                        type="text"
+                        id="disciplina"
+                        name="disciplina"
+                        value="<%= quiz ? quiz.disciplina : '' %>"
+                        maxlength="100"
+                        placeholder="Ex: História"
+                        required
+                    >
+                </div>
+
+                <div class="campo campo-quantidade">
+                    <label for="quantidade_questoes">Quantidade de questões</label>
+                    <input
+                        type="number"
+                        id="quantidade_questoes"
+                        name="quantidade_questoes"
+                        min="1"
+                        max="15"
+                        value="<%= quiz ? quiz.quantidade_questoes : 1 %>"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div id="container-questoes-editor">
+                <% const quantidadeInicial = quiz ? quiz.quantidade_questoes : 1; %>
+                <% for (let indice = 1; indice <= quantidadeInicial; indice++) { %>
+                    <% const questao = quiz && quiz.questoes[indice - 1] ? quiz.questoes[indice - 1] : null; %>
+                    <article class="cartao cartao-edicao-questao" data-indice="<%= indice %>">
+                        <h3 class="qu">Questão <%= indice %></h3>
+                        <div class="campo">
+                            <label for="questao_<%= indice %>_enunciado">Enunciado</label>
+                            <textarea
+                                id="questao_<%= indice %>_enunciado"
+                                name="questao_<%= indice %>_enunciado"
+                                rows="3"
+                                minlength="5"
+                                required
+                            ><%= questao ? questao.enunciado : '' %></textarea>
+                        </div>
+
+                        <div class="editor-alternativas">
+                            <% ['A', 'B', 'C', 'D'].forEach((letra, ordemIndice) => { %>
+                                <% const alternativa = questao && questao.alternativas ? questao.alternativas[ordemIndice] : null; %>
+                                <div class="linha-alternativa-editor">
+                                    <label for="questao_<%= indice %>_alternativa_<%= ordemIndice + 1 %>">
+                                        <strong><%= letra %>)</strong>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="questao_<%= indice %>_alternativa_<%= ordemIndice + 1 %>"
+                                        name="questao_<%= indice %>_alternativa_<%= ordemIndice + 1 %>"
+                                        value="<%= alternativa ? alternativa.texto : '' %>"
+                                        maxlength="255"
+                                        required
+                                    >
+                                    <label class="botao-gabarito" title="Marcar alternativa <%= letra %> como correta">
+                                        <input
+                                            type="radio"
+                                            name="questao_<%= indice %>_gabarito"
+                                            value="<%= ordemIndice + 1 %>"
+                                            <%= alternativa && alternativa.correta ? 'checked' : (!questao && ordemIndice === 0 ? 'checked' : '') %>
+                                            required
+                                        >
+                                        <span>Correta</span>
+                                    </label>
+                                </div>
+                            <% }); %>
+                        </div>
+                    </article>
+                <% } %>
+            </div>
+
+            <div class="container-botoes-form">
+                <button type="submit" class="btn-primario">Salvar quiz</button>
+                <a class="btn-secundario" href="/meus-quizzes">Cancelar</a>
+            </div>
+        </form>
+    </article>
+</main>
+
+<script src="/public/script.js"></script>
+<%- include('partials/footer') %>

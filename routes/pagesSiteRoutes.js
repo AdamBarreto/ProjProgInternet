@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const {verifyAuth, requireRole} = require('../middlewares/sessao');
 const ResultadoService = require('../services/resultadoService');
+const QuizService = require('../services/quizService');
 
 router.get('/cadastro', (req, res) => {
     res.render('cadastro');
@@ -42,8 +43,32 @@ router.get('/scores', verifyAuth, requireRole('docente'), async (req, res, next)
         next(error);
     }
 });
-router.get('/hospedar' , verifyAuth, requireRole('docente'), (req, res) => {
-    res.render('hospedar');
+router.get('/meus-quizzes', verifyAuth, requireRole('docente'), async (req, res, next) => {
+    try {
+        const quizzes = await QuizService.listarByDocente(req.session.user);
+        res.render('meus-quizzes', { quizzes });
+    } catch (error) {
+        next(error);
+    }
+});
+router.get('/pre-quiz', verifyAuth, requireRole('docente'), (req, res) => {
+    res.render('pre-quiz', { quiz: null });
+});
+router.get('/pre-quiz/:idQuiz', verifyAuth, requireRole('docente'), async (req, res, next) => {
+    try {
+        const quiz = await QuizService.exibirQuiz(req.params.idQuiz, req.session.user);
+        res.render('pre-quiz', { quiz });
+    } catch (error) {
+        next(error);
+    }
+});
+router.get('/hospedar', verifyAuth, requireRole('docente'), async (req, res, next) => {
+    try {
+        const quizzes = await QuizService.listarByDocente(req.session.user);
+        res.render('hospedar', { quizzes });
+    } catch (error) {
+        next(error);
+    }
 });
 
 module.exports = router;

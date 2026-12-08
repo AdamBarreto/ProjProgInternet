@@ -455,3 +455,85 @@ if (document.getElementById('formQuiz')) {
         }
     });
 }
+
+
+// ============================================================================
+// PRÉ-VISUALIZAÇÃO / EDIÇÃO DO QUIZ
+// ============================================================================
+
+const quantidadeInputQuiz = document.getElementById('quantidade_questoes');
+const containerQuestoesQuiz = document.getElementById('container-questoes-editor');
+
+function criarCartaoQuestaoQuiz(indice) {
+    const letras = ['A', 'B', 'C', 'D'];
+    const article = document.createElement('article');
+    article.className = 'cartao cartao-edicao-questao';
+    article.dataset.indice = indice;
+
+    let alternativas = '';
+    letras.forEach(function (letra, ordemIndice) {
+        const numeroAlternativa = ordemIndice + 1;
+        alternativas += `
+            <div class="linha-alternativa-editor">
+                <label for="questao_${indice}_alternativa_${numeroAlternativa}">
+                    <strong>${letra})</strong>
+                </label>
+                <input
+                    type="text"
+                    id="questao_${indice}_alternativa_${numeroAlternativa}"
+                    name="questao_${indice}_alternativa_${numeroAlternativa}"
+                    maxlength="255"
+                    required
+                >
+                <label class="botao-gabarito" title="Marcar alternativa ${letra} como correta">
+                    <input
+                        type="radio"
+                        name="questao_${indice}_gabarito"
+                        value="${numeroAlternativa}"
+                        ${ordemIndice === 0 ? 'checked' : ''}
+                        required
+                    >
+                    <span>Correta</span>
+                </label>
+            </div>
+        `;
+    });
+
+    article.innerHTML = `
+        <h3 class="qu">Questão ${indice}</h3>
+        <div class="campo">
+            <label for="questao_${indice}_enunciado">Enunciado</label>
+            <textarea
+                id="questao_${indice}_enunciado"
+                name="questao_${indice}_enunciado"
+                rows="3"
+                minlength="5"
+                required
+            ></textarea>
+        </div>
+        <div class="editor-alternativas">${alternativas}</div>
+    `;
+    return article;
+}
+
+if (quantidadeInputQuiz && containerQuestoesQuiz) {
+    quantidadeInputQuiz.addEventListener('input', function () {
+        const quantidade = Math.min(
+            15,
+            Math.max(1, Number(quantidadeInputQuiz.value) || 1)
+        );
+        quantidadeInputQuiz.value = quantidade;
+
+        const cards = Array.from(
+            containerQuestoesQuiz.querySelectorAll('.cartao-edicao-questao')
+        );
+        while (cards.length > quantidade) {
+            cards.pop().remove();
+        }
+        while (containerQuestoesQuiz.children.length < quantidade) {
+            containerQuestoesQuiz.appendChild(
+                criarCartaoQuestaoQuiz(containerQuestoesQuiz.children.length + 1)
+            );
+        }
+    });
+}

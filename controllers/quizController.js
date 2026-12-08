@@ -1,6 +1,19 @@
 const QuizService = require('../services/quizService');
 
 const QuizApiController = {
+    salvarCompleto: async (req, res, next) => {
+        try {
+            const resultado = await QuizService.salvarCompleto(
+                req.params.idQuiz,
+                req.body,
+                req.user
+            );
+            res.redirect('/meus-quizzes');
+        } catch (error) {
+            next(error);
+        }
+    },
+
     criar: async (req, res, next) => {
         try {
             const quiz = await QuizService.criar(req.body, req.user);
@@ -30,8 +43,12 @@ const QuizApiController = {
 
     deletar: async (req, res, next) => {
         try {
-            await QuizService.deletar(req.params.idQuiz, req.user);
-            res.status(204).end();
+            await QuizService.exibirQuiz(req.params.idQuiz, req.user);
+            await QuizService.deletar(req.params.idQuiz);
+            if (req.method === 'DELETE') {
+                return res.status(204).end();
+            }
+            return res.redirect('/meus-quizzes');
         } catch (error) {
             next(error);
         }

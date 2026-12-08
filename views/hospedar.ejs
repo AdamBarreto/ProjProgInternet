@@ -5,37 +5,42 @@
 
             <div class="cartao">
                 <h2 class="cartao-titulo">Hospedar uma Partida</h2>
-                <p class="cartao-subtitulo">Escolha um quiz e crie uma sala em tempo real para os alunos jogarem.</p>
+                <p class="cartao-subtitulo">Selecione um quiz existente para visualizar ou hospedar uma partida.</p>
 
-                <form id="formHospedar">
-                    <div class="campo">
-                        <label for="selecionar-quiz">Selecione o Quiz / Questionário</label>
-                        <select id="selecionar-quiz" class="input-estilizado" style="width: 100%; padding: 12px; border-radius: 6px; border: 2px solid #e1d5f5; font-size: 16px;">
-                            <option value="1">Conhecimentos Gerais (Capitais, História e Ciências)</option>
-                            <option value="2">História – Segunda Guerra Mundial</option>
-                            <option value="3">Geografia – Planetas do Sistema Solar</option>
-                        </select>
-                    </div>
+                <div class="container-botoes-form">
+                    <a class="btn-primario" href="/pre-quiz">Criar novo quiz</a>
+                </div>
 
-                    <div class="campo">
-                        <label for="qtd-questao">Quantidade de Questões</label>
-                        <select id="qtd-questao" class="input-estilizado" style="width: 100%; padding: 12px; border-radius: 6px; border: 2px solid #e1d5f5; font-size: 16px;">
-                            <option value="" disabled selected>Selecione uma opção</option>
-                            <option value="5">5 questões</option>
-                            <option value="7">7 questões</option>
-                            <option value="10">10 questões</option>
-                            <option value="12">12 questões</option>
-                        </select>
-                    </div>
-
-                    <div class="campo" id="container-questoes">
-                    <!-- Espaço das questões onde o JavaScript vai injetar -->
-                    </div>
-
-                    <div class="container-botoes-form" style="margin-top: 20px;">
-                        <button type="submit" class="btn-primario" style="width: 100%; text-align: center;">Criar Sala de Jogo</button>
-                    </div>
-                </form>
+                <div class="tabela-responsiva">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Disciplina</th>
+                                <th>Quantidade de questões</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (quizzes.length === 0) { %>
+                                <tr>
+                                    <td colspan="4">Você ainda não criou quizzes.</td>
+                                </tr>
+                            <% } else { %>
+                                <% quizzes.forEach(quiz => { %>
+                                    <tr>
+                                        <td><%= quiz.id_quiz %></td>
+                                        <td><%= quiz.disciplina %></td>
+                                        <td><%= quiz.quantidade_questoes %></td>
+                                        <td class="acoes-celula">
+                                            <a class="btn-acao btn-editar" href="/pre-quiz/<%= quiz.id_quiz %>">Editar</a>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
         </main>

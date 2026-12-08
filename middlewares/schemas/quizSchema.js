@@ -2,7 +2,7 @@ const criarQuizSchema = {
   type: 'object',
   properties: {
     disciplina: { type: 'string', minLength: 1, maxLength: 30 },
-    quantidade_questoes: { type: 'integer', minimum: 1 }
+    quantidade_questoes: { type: 'integer', minimum: 1, maximum: 15 }
   },
   required: ['disciplina', 'quantidade_questoes'],
   additionalProperties: false

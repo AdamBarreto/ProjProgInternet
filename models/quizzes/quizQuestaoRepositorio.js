@@ -32,6 +32,28 @@ const QuizQuestaoRepositorio = {
         );
 
         return true;
+    },
+
+    substituir: async (id_quiz, idsQuestoes) => {
+        const client = await pool.connect();
+        try {
+            await client.query('BEGIN');
+            await client.query('DELETE FROM quiz_questao WHERE id_quiz = $1', [id_quiz]);
+            for (const id_questao of idsQuestoes) {
+                await client.query(
+                    `INSERT INTO quiz_questao (id_quiz, id_questao)
+                     VALUES ($1, $2)`,
+                    [id_quiz, id_questao]
+                );
+            }
+            await client.query('COMMIT');
+            return true;
+        } catch (error) {
+            await client.query('ROLLBACK');
+            throw error;
+        } finally {
+            client.release();
+        }
     }
 
 };
