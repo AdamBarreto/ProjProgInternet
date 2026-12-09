@@ -6,6 +6,7 @@
             <thead>
                 <tr>
                     <th>Quiz</th>
+                    <th>Professor (username)</th>
                     <th>Questões</th>
                     <th>Acertos</th>
                     <th>Tempo de conclusão</th>
@@ -13,11 +14,12 @@
             </thead>
             <tbody>
                 <% if (resultados.length === 0) { %>
-                    <tr><td colspan="4">Você ainda não concluiu nenhum quiz.</td></tr>
+                    <tr><td colspan="5">Você ainda não concluiu nenhum quiz.</td></tr>
                 <% } else { %>
                     <% resultados.forEach(resultado => { %>
                         <tr>
                             <td><%= resultado.disciplina %></td>
+                            <td><%= resultado.username_docente %></td>
                             <td><%= resultado.quantidade_questoes %></td>
                             <td><%= resultado.acertos %></td>
                             <td><%= resultado.tempo_conclusao ?? '—' %></td>

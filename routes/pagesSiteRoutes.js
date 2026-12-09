@@ -32,8 +32,20 @@ router.get('/opcoes', verifyAuth, (req, res) => {
         res.render('opcoes', { role: usuario.role });
     };
 });
-router.get('/quiz', verifyAuth, (req, res) => {
-    res.render('quiz');
+router.get('/quiz', verifyAuth, requireRole('aluno'), async (req, res, next) => {
+    try {
+        const idQuiz = Number(req.query.idQuiz);
+        if (!Number.isSafeInteger(idQuiz) || idQuiz < 1) {
+            const erro = new Error('Informe um ID de quiz válido.');
+            erro.status = 400;
+            throw erro;
+        }
+
+        const quiz = await QuizService.exibirQuiz(idQuiz, req.session.user);
+        res.render('quiz', { quiz });
+    } catch (error) {
+        next(error);
+    }
 });
 router.get('/scores', verifyAuth, requireRole('docente'), async (req, res, next) => {
     try {

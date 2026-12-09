@@ -4,8 +4,8 @@ const ResultadoApiController = {
 
     criar: async (req, res, next) => {
         try {
-            const resultado = await ResultadoService.criar(req.params.idQuiz, req.body, req.user);
-            res.status(201).json(resultado);
+            await ResultadoService.criar(req.params.idQuiz, req.body, req.user);
+            res.redirect(303, '/desempenho');
         } catch (error) {
             next(error);
         }

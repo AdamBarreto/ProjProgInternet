@@ -7,6 +7,9 @@ const ResultadoRepositorio = {
         const saida = await pool.query(
             `INSERT INTO resultado (id_quiz, id_aluno, acertos, tempo_conclusao)
              VALUES ($1, $2, $3, $4)
+             ON CONFLICT (id_quiz, id_aluno)
+             DO UPDATE SET acertos = EXCLUDED.acertos,
+                           tempo_conclusao = EXCLUDED.tempo_conclusao
              RETURNING *`,
             [id_quiz, id_aluno, acertos, tempo_conclusao]
         );
@@ -31,7 +34,8 @@ const ResultadoRepositorio = {
     //resultados do aluno em quizes
     listarByAluno: async (id_aluno) => {
         const resultado = await pool.query(
-            `SELECT r.id_quiz, q.disciplina, q.quantidade_questoes,
+            `SELECT r.id_quiz, q.id_docente AS username_docente,
+                    q.disciplina, q.quantidade_questoes,
                     r.acertos, r.tempo_conclusao
              FROM resultado r
              INNER JOIN quiz q ON q.id_quiz = r.id_quiz

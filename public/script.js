@@ -330,16 +330,6 @@ if (document.getElementById('red-to-opcoes')) {
     console.log("Botão de redirecionamento encontrado.");
 }
 
-if (document.getElementById('red-to-quiz')) {
-    const botao = document.getElementById("red-to-quiz");
-
-    function redirecionar() {
-        window.location.href = "quiz.html";
-    }
-
-    botao.addEventListener("click", redirecionar);
-}
-
 if (document.getElementById('red-to-hospedar')) {
     const botao = document.getElementById("red-to-hospedar");
 
@@ -430,29 +420,11 @@ if (document.getElementById('formHospedar')) {
 
 if (document.getElementById('formQuiz')) {
     const formQuiz = document.getElementById('formQuiz');
+    const tempoConclusao = document.getElementById('tempoConclusao');
+    const inicio = performance.now();
 
     formQuiz.addEventListener('submit', function (event) {
-        event.preventDefault();
-
-        const questoes = formQuiz.querySelectorAll('.alternativas');
-        let tudoSelecionado = true;
-
-        questoes.forEach(function (questao) {
-            const marcado = questao.querySelector('input[type="radio"]:checked');
-
-            if (!marcado) {
-                tudoSelecionado = false;
-                questao.classList.add('nao-respondida');
-            } else {
-                questao.classList.remove('nao-respondida');
-            }
-        });
-
-        if (tudoSelecionado === false) {
-            alert("Responda todas as questões.");
-        } else {
-            alert("Sucesso!");
-        }
+        tempoConclusao.value = ((performance.now() - inicio) / 1000).toFixed(2);
     });
 }
 

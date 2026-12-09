@@ -16,25 +16,25 @@ const QuizService = {
 
         if (!disciplina) throw erroHttp(400, 'Informe o tema/disciplina do quiz.');
         if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 15) {
-            throw erroHttp(400, 'A quantidade de questões deve estar entre 1 e 15.');
+            throw erroHttp(400, 'A quantidade de questões deve ser um inteiro entre 1 e 15.');
         }
 
         const questoes = [];
-        for (let indice = 1; indice <= quantidade; indice++) {
-            const enunciado = String(dados[`questao_${indice}_enunciado`] || '').trim();
+        for (let i = 1; i <= quantidade; i++) {
+            const enunciado = String(dados[`questao_${i}_enunciado`] || '').trim();
             const alternativas = [1, 2, 3, 4].map((ordem) =>
-                String(dados[`questao_${indice}_alternativa_${ordem}`] || '').trim()
+                String(dados[`questao_${i}_alternativa_${ordem}`] || '').trim()
             );
-            const gabarito = Number(dados[`questao_${indice}_gabarito`]);
+            const gabarito = Number(dados[`questao_${i}_gabarito`]);
 
             if (enunciado.length < 5) {
-                throw erroHttp(400, `O enunciado da questão ${indice} deve ter pelo menos 5 caracteres.`);
+                throw erroHttp(400, `O enunciado da questão ${i} deve ter pelo menos 5 caracteres.`);
             }
             if (alternativas.some((texto) => texto.length === 0)) {
-                throw erroHttp(400, `Preencha todas as alternativas da questão ${indice}.`);
+                throw erroHttp(400, `Preencha todas as alternativas da questão ${i}.`);
             }
             if (![1, 2, 3, 4].includes(gabarito)) {
-                throw erroHttp(400, `Selecione a alternativa correta da questão ${indice}.`);
+                throw erroHttp(400, `Selecione a alternativa correta da questão ${i}.`);
             }
 
             questoes.push({
@@ -102,7 +102,7 @@ const QuizService = {
         if (!quiz) {
             throw erroHttp(404, 'Quiz não encontrado');
         }
-        if (usuario && quiz.id_docente !== usuario.username) {
+        if (usuario && usuario.role === 'docente' && quiz.id_docente !== usuario.username) {
             throw erroHttp(403, 'Você só pode visualizar seus próprios quizzes');
         }
 

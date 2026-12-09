@@ -2,69 +2,49 @@
 
     <div id="fundoimg">
         <main id="conteudo-principal">
-            <form id="formQuiz">
-                
-                <article class="cartao">
-                    <div class="alternativas">
-                        <h2 class="qu">Questão 1</h2>
-                        <div class="questao-conteudo">
-                            <h3 class="questao">Qual é a capital do Brasil?</h3>
-                        </div>
+            <article class="cartao">
+                <h2 class="cartao-titulo"><%= quiz.disciplina %></h2>
+                <p class="cartao-subtitulo">Quiz <%= quiz.id_quiz %> · <%= quiz.questoes.length %> questões</p>
 
-                        <input type="radio" name="questao1" id="q1-a" value="a" class="radio-oculto">
-                        <label for="q1-a" class="alter alt-a">A) Rio de Janeiro</label>
+                <form
+                    id="formQuiz"
+                    action="/resultados/quizzes/<%= quiz.id_quiz %>"
+                    method="POST"
+                >
+                    <% quiz.questoes.forEach((questao, indice) => { %>
+                        <article class="cartao">
+                            <div class="alternativas">
+                                <h2 class="qu">Questão <%= indice + 1 %></h2>
+                                <div class="questao-conteudo">
+                                    <h3 class="questao"><%= questao.enunciado %></h3>
+                                </div>
 
-                        <input type="radio" name="questao1" id="q1-b" value="b" class="radio-oculto">
-                        <label for="q1-b" class="alter alt-b">B) São Paulo</label>
+                                <% questao.alternativas.forEach((alternativa, ordemIndice) => { %>
+                                    <% const letra = String.fromCharCode(65 + ordemIndice); %>
+                                    <% const sufixo = String.fromCharCode(97 + ordemIndice); %>
+                                    <input
+                                        type="radio"
+                                        name="respostas[q<%= questao.id_questao %>]"
+                                        id="q<%= questao.id_questao %>-<%= sufixo %>"
+                                        value="<%= alternativa.ordem_alternativa %>"
+                                        class="radio-oculto"
+                                        required
+                                    >
+                                    <label
+                                        for="q<%= questao.id_questao %>-<%= sufixo %>"
+                                        class="alter alt-<%= sufixo %>"
+                                    ><%= letra %>) <%= alternativa.texto %></label>
+                                <% }); %>
+                            </div>
+                        </article>
+                    <% }); %>
 
-                        <input type="radio" name="questao1" id="q1-c" value="c" class="radio-oculto">
-                        <label for="q1-c" class="alter alt-c">C) Brasília</label>
-
-                        <input type="radio" name="questao1" id="q1-d" value="d" class="radio-oculto">
-                        <label for="q1-d" class="alter alt-d">D) Salvador</label>
+                    <input type="hidden" name="tempo_conclusao" id="tempoConclusao" value="0">
+                    <div class="container-botoes-form" style="margin-top: 20px;">
+                        <button type="submit" class="btn-primario" style="width: 100%; text-align: center;">Submeter</button>
                     </div>
-                </article>
-
-                <article class="cartao">
-                    <div class="alternativas">
-                        <h2 class="qu">Questão 2</h2>
-                        <div class="questao-conteudo">
-                            <h3 class="questao">Em qual esporte são usadas essas luvas?</h3>
-                            <img src="../public/midia/hoquei.png" alt="Equipamento de Hóquei" class="imagem-quiz" style="width: 70%;">
-                        </div>
-
-                        <input type="radio" name="questao2" id="q2-a" value="a" class="radio-oculto">
-                        <label for="q2-a" class="alter alt-a">A) Grilo</label>
-
-                        <input type="radio" name="questao2" id="q2-b" value="b" class="radio-oculto">
-                        <label for="q2-b" class="alter alt-b">B) Pólo</label>
-
-                        <input type="radio" name="questao2" id="q2-c" value="c" class="radio-oculto">
-                        <label for="q2-c" class="alter alt-c">C) Hóquei</label>
-
-                        <input type="radio" name="questao2" id="q2-d" value="d" class="radio-oculto">
-                        <label for="q2-d" class="alter alt-d">D) Boxe</label>
-                    </div>
-                </article>
-
-                <article class="cartao">
-                    <div class="alternativas">
-                        <h2 class="qu">Questão 3</h2>
-                        <div class="questao-conteudo">
-                            <h3 class="questao">Plutão é um planeta anão.</h3>
-                        </div>
-                        <input type="radio" name="questao3" id="q3-a" value="a" class="radio-oculto">
-                        <label for="q3-a" class="alter alt-a">A) Verdadeiro</label>
-
-                        <input type="radio" name="questao3" id="q3-b" value="b" class="radio-oculto">
-                        <label for="q3-b" class="alter alt-b">B) Falso</label>
-                    </div>
-                </article>
-
-                <div class="container-botoes-form" style="margin-top: 20px;">
-                    <button type="submit" class="btn-primario" style="width: 100%; text-align: center;">Submeter</button>
-                </div>
-            </form>
+                </form>
+            </article>
         </main>
     </div>
 

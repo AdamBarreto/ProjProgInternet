@@ -16,8 +16,8 @@
                     </p>
                 </div>
 
-
                 <div class="container-modos">
+                    <% if (role === 'aluno') { %>
                     <div class="cartao cartao-modo" id="modo-jogar">
                         <h2 class="cartao-titulo" style="color: #5108a5">
                             🎮 Jogar Quiz
@@ -26,13 +26,17 @@
                             Entre na partida e teste seus conhecimentos
                             respondendo ao questionário.
                         </p>
-                        <form id="form-jogar" style="margin-top: 20px">
+                        <form id="form-jogar" action="/quiz" method="GET" style="margin-top: 20px">
                             <div class="campo">
-                                <label for="campoCodigo">Código da Sala</label>
+                                <label for="campoCodigo">Código do quiz (ID)</label>
                                 <input
                                     type="text"
                                     id="campoCodigo"
-                                    placeholder="Ex: ABC123"
+                                    name="idQuiz"
+                                    inputmode="numeric"
+                                    pattern="[0-9]+"
+                                    placeholder="Ex: 12"
+                                    required
                                 />
                                 <span
                                     id="erroCodigo"
@@ -40,21 +44,18 @@
                                     style="color:red;font-size:14px;"
                                 ></span>
                             </div>
+                            <button
+                                class="btn-primario"
+                                type="submit"
+                                style="margin-top: 20px; width: auto; padding: 10px 30px; cursor: pointer;"
+                            >
+                                Entrar
+                            </button>
                         </form>
-                        <button
-                            class="btn-primario"
-                            id="red-to-quiz"
-                            style="
-                                margin-top: 20px;
-                                width: auto;
-                                padding: 10px 30px;
-                                cursor: pointer;
-                            "
-                        >
-                            Entrar
-                        </button>
                     </div>
+                    <% } %>
 
+                    <% if (role === 'docente') { %>
                     <div class="cartao cartao-modo" id="modo-hospedar">
                         <h2 class="cartao-titulo" style="color: #2e7d32">
                             🏫 Hospedar Quiz
@@ -78,6 +79,7 @@
                             Configurar
                         </a>
                     </div>
+                    <% } %>
                 </div>
             </main>
         </div>
