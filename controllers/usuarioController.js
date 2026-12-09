@@ -1,4 +1,3 @@
-
 const UsuarioService = require('../services/usuarioService');
 
 
@@ -14,8 +13,17 @@ const UsuarioApiController = {
             const dados = req.body;
             dados.senha = await UsuarioService.hashSenha(dados.senha);
             const {username, role} = await UsuarioService.criar(dados);
+
             req.session.user = {username, role};
-            res.status(201).redirect("/index");
+
+            if (typeof req.session.save === 'function') {
+                req.session.save((error) => {
+                    if (error) return next(error);
+                    res.redirect('/index');
+                });
+            } else {
+                res.redirect('/index');
+            }
         } catch (error) {
             next(error);
         }

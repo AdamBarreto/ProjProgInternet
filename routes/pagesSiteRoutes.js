@@ -13,6 +13,7 @@ router.get('/index', (req, res) => {
 router.get('/login', (req, res) => {
     res.render('login');
 });
+
 router.get('/desempenho', verifyAuth, requireRole('aluno'), async (req, res, next) => {
     try {
         const resultados = await ResultadoService.listarByAluno(req.session.user.username);
@@ -21,9 +22,11 @@ router.get('/desempenho', verifyAuth, requireRole('aluno'), async (req, res, nex
         next(error);
     }
 });
+
 router.get('/gerenciamento', verifyAuth, (req, res) => {
     res.render('gerenciamento');
 });
+
 router.get('/opcoes', verifyAuth, (req, res) => {
     const usuario = req.session.user;
     if(!usuario){
@@ -32,6 +35,7 @@ router.get('/opcoes', verifyAuth, (req, res) => {
         res.render('opcoes', { role: usuario.role });
     };
 });
+
 router.get('/quiz', verifyAuth, requireRole('aluno'), async (req, res, next) => {
     try {
         const idQuiz = Number(req.query.idQuiz);
@@ -47,6 +51,7 @@ router.get('/quiz', verifyAuth, requireRole('aluno'), async (req, res, next) => 
         next(error);
     }
 });
+
 router.get('/scores', verifyAuth, requireRole('docente'), async (req, res, next) => {
     try {
         const resultados = await ResultadoService.listarByDocente(req.session.user.username);
@@ -55,6 +60,7 @@ router.get('/scores', verifyAuth, requireRole('docente'), async (req, res, next)
         next(error);
     }
 });
+
 router.get('/meus-quizzes', verifyAuth, requireRole('docente'), async (req, res, next) => {
     try {
         const quizzes = await QuizService.listarByDocente(req.session.user);
@@ -63,9 +69,11 @@ router.get('/meus-quizzes', verifyAuth, requireRole('docente'), async (req, res,
         next(error);
     }
 });
+
 router.get('/pre-quiz', verifyAuth, requireRole('docente'), (req, res) => {
     res.render('pre-quiz', { quiz: null });
 });
+
 router.get('/pre-quiz/:idQuiz', verifyAuth, requireRole('docente'), async (req, res, next) => {
     try {
         const quiz = await QuizService.exibirQuiz(req.params.idQuiz, req.session.user);
@@ -74,6 +82,7 @@ router.get('/pre-quiz/:idQuiz', verifyAuth, requireRole('docente'), async (req, 
         next(error);
     }
 });
+
 router.get('/hospedar', verifyAuth, requireRole('docente'), async (req, res, next) => {
     try {
         const quizzes = await QuizService.listarByDocente(req.session.user);
